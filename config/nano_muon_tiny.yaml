@@ -1,0 +1,48 @@
+data:
+  vocab_url: null
+  vocab_file: vocab.txt
+  dataset_url: null
+  dataset_file: datasets/wizard_of_oz.txt
+  ascii_only: true
+  train_split: 0.9
+  hf_dataset: null
+  hf_split: null
+  hf_revision: null
+  hf_text_field: text
+  hf_limit: null
+  hf_cache_dir: null
+model:
+  block_size: 128
+  n_embd: 256
+  n_head: 8
+  n_layer: 4
+  dropout: 0.2
+training:
+  batch_size: 4
+  max_iters: 400
+  eval_interval: 50
+  eval_iters: 10
+  log_interval: 25
+  seed: 1337
+  device_preference:
+    - cuda
+    - cpu
+  muon:
+    lr: 0.01
+    momentum: 0.97
+    weight_decay: 0.01
+  adam:
+    lr: 0.0003
+    betas:
+      - 0.9
+      - 0.95
+    eps: 1.0e-08
+    weight_decay: 0.01
+  checkpoint_dir: artifacts/checkpoints
+  results_dir: artifacts/results
+  plot_path: artifacts/plots/nano_muon_vs_adam_tiny.png
+  metrics_path: artifacts/results/nano_muon_metrics_tiny.json
+inference:
+  prompt: "Once upon a time"
+  max_new_tokens: 80
+  checkpoint_path: artifacts/checkpoints/nano_muon_tiny.pt

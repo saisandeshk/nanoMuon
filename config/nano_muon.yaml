@@ -1,0 +1,47 @@
+data:
+  vocab_url: https://github.com/Infatoshi/fcc-intro-to-llms/raw/refs/heads/main/vocab.txt
+  vocab_file: vocab.txt
+  dataset_url: null
+  dataset_file: datasets/fineweb_edu_train.txt
+  ascii_only: true
+  train_split: 0.995
+  hf_dataset: karpathy/fineweb-edu-100B-shuffle
+  hf_split: shard_
+  hf_revision: null
+  hf_text_field: text
+  hf_limit: 200000
+  hf_cache_dir: datasets/hf_cache
+model:
+  block_size: 512
+  n_embd: 768
+  n_head: 12
+  n_layer: 16
+  dropout: 0.1
+training:
+  batch_size: 12
+  max_iters: 60000
+  eval_interval: 200
+  eval_iters: 40
+  log_interval: 50
+  seed: 1337
+  device_preference:
+    - cuda
+  muon:
+    lr: 0.01
+    momentum: 0.97
+    weight_decay: 0.01
+  adam:
+    lr: 0.0002
+    betas:
+      - 0.9
+      - 0.98
+    eps: 1.0e-08
+    weight_decay: 0.01
+  checkpoint_dir: artifacts/checkpoints
+  results_dir: artifacts/results
+  plot_path: artifacts/plots/nano_muon_vs_adam_rtx3090.png
+  metrics_path: artifacts/results/nano_muon_metrics_rtx3090.json
+inference:
+  prompt: "Once upon a time"
+  max_new_tokens: 120
+  checkpoint_path: artifacts/checkpoints/nano_muon_rtx3090.pt

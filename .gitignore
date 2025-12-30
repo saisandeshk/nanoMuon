@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+artifacts/
+datasets/
+!datasets/README.md
+!datasets/*.txt
+!datasets/*.md
+!datasets/.gitkeep
+*.pt
+.mypy_cache/
+.pytest_cache/
+.DS_Store
